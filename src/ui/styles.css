@@ -1,0 +1,240 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #201936;
+  background: #f4f2fe;
+  font-synthesis: none;
+  color-scheme: light;
+  --accent: #6244d2;
+  --accent-hover: #5032be;
+  --border: #dfdbea;
+  --muted: #635a76;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 12%, #fff 0%, transparent 52%),
+    radial-gradient(ellipse at 91% 88%, #ded4fc 0%, transparent 49%),
+    #f4f2fe;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(100%, 420px);
+  padding: clamp(26px, 8vw, 44px);
+  border: 1px solid #e8e2f2;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 64px #32216b14, 0 3px 10px #32216b08;
+}
+
+.mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  place-items: center;
+  border: 1px solid #e9e0ff;
+  border-radius: 16px;
+  background: #f1ebff;
+  color: var(--accent);
+}
+
+.lock {
+  position: relative;
+  width: 17px;
+  height: 13px;
+  margin-top: 7px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.lock::before {
+  position: absolute;
+  width: 10px;
+  height: 8px;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  content: "";
+}
+
+.lock::after {
+  position: absolute;
+  width: 2px;
+  height: 4px;
+  inset: 3px auto auto 50%;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 7vw, 2.45rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.login-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfaff;
+  color: inherit;
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 99px;
+}
+
+.password-toggle {
+  position: absolute;
+  inset: 4px 4px 4px auto;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.password-toggle:hover {
+  background: #f0ebfc;
+  color: var(--accent);
+}
+
+.primary {
+  min-height: 50px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: 0 5px 12px #6244d230;
+  color: #fff;
+  font-weight: 700;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fff0f1;
+  color: #972639;
+  font-size: 0.875rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px clamp(16px, 4vw, 50px);
+  border-bottom: 1px solid #e8e2f2;
+  background: #ffffffc9;
+}
+
+.logout {
+  min-height: 42px;
+  padding: 8px 19px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--accent-hover);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.logout:hover:not(:disabled) {
+  background: #f2edff;
+}
+
+.welcome {
+  width: min(100%, 620px);
+  padding-block: clamp(44px, 8vw, 76px);
+  text-align: center;
+}
+
+.welcome .mark {
+  margin-inline: auto;
+}
+
+.welcome .error {
+  margin-top: 22px;
+}
+
+.check {
+  width: 12px;
+  height: 19px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
